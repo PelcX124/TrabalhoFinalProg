@@ -11,7 +11,7 @@ async function request(path, body) {
         options.body = JSON.stringify(body);
     }
 
-    const response = await fetch(`https://trabalhofinalprog.onrender.com/${path}`, options).catch(() => {
+    const response = await fetch(`https://trabalhofinalprog.onrender.com${path}`, options).catch(() => {
         throw new Error('Não foi possível acessar o servidor do jogo.');
     });
 
