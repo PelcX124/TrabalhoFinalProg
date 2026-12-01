@@ -10,7 +10,7 @@ async function request(path, body) {
         options.headers = { 'Content-Type': 'application/json' };
         options.body = JSON.stringify(body);
     }
-
+//alysson goat da prog
     const response = await fetch(`https://trabalhofinalprog.onrender.com/api${path}`, options).catch(() => {
         throw new Error('Não foi possível acessar o servidor do jogo.');
     });
