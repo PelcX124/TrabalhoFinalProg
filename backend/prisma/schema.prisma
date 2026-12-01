@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model jogador {
+  id               BigInt       @id @default(autoincrement())
+  nome             String       @default("Jogador")
+  coins            Int          @default(1000)
+  last_daily_claim DateTime?    @db.Date
+  game_progress    Json?
+  inventario       inventario[]
+  pokedex          pokedex[]
+}
+
+model pokemons {
+  id               Int          @id
+  name             String
+  slug             String
+  types            String[]
+  hp               Int
+  attack           Int
+  defense          Int
+  special_attack   Int
+  special_defense  Int
+  speed            Int
+  legendary        Boolean      @default(false)
+  mythical         Boolean      @default(false)
+  sprite_normal    String?
+  sprite_shiny     String?
+  sprite_art       String?
+  sprite_shiny_art String?
+  inventario       inventario[]
+  pokedex          pokedex[]
+}
+
+model inventario {
+  id         BigInt   @id @default(autoincrement())
+  jogador_id BigInt
+  pokemon_id Int
+  quantidade Int      @default(1)
+  is_shiny   Boolean  @default(false)
+  jogador    jogador  @relation(fields: [jogador_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  pokemons   pokemons @relation(fields: [pokemon_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([jogador_id, pokemon_id, is_shiny])
+}
+
+model pokedex {
+  jogador_id BigInt
+  pokemon_id Int
+  jogador    jogador  @relation(fields: [jogador_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  pokemons   pokemons @relation(fields: [pokemon_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([jogador_id, pokemon_id])
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abra pacotes de cartas, colecione Pokémon e complete a Pokédex de Kanto.">
+    <meta name="theme-color" content="#101219">
+    <title>TGC SHOP</title>
+    <link rel="icon" type="image/jpeg" href="files/Logo_Pokemon.jpg">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="scripts/game.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#game-content" hidden>Ir para o conteúdo</a>
+    <main id="welcome" class="initial-page">
+        <img src="files/Background-photo.png" alt="" class="initial-page__background">
+        <div class="initial-page__style">
+            <img src="files/Logo_Pokemon.jpg" alt="Logotipo original da loja de cartas" class="logo-image">
+            <div>
+                <p class="eyebrow">Coleção de Kanto</p>
+                <h1>TGC SHOP</h1>
+                <p class="welcome-description">Abra pacotes, descubra Pokémon e monte sua coleção.</p>
+            </div>
+            <div class="welcome-actions">
+                <button id="start-game" class="button primary initial-btn-style" type="button">Iniciar Jogo</button>
+                <button id="continue-game" class="button secondary initial-btn-style" type="button" hidden>Continuar jogo</button>
+            </div>
+            <p id="welcome-status" class="welcome-status" role="status"></p>
+        </div>
+    </main>
+
+    <div id="game" class="game" hidden>
+        <aside id="sidebar" class="sidebar" aria-label="Menu do jogo">
+            <button id="toggle-menu" class="brand" type="button" aria-label="Expandir menu" aria-expanded="false" aria-controls="game-nav">
+                <span class="brand-ball" aria-hidden="true"></span>
+                <span class="nav-label brand-name">TGC <strong>SHOP</strong></span>
+            </button>
+            <nav id="game-nav" class="game-nav" aria-label="Seções do jogo">
+                <button class="nav-button" type="button" data-view="shop" aria-controls="shop" aria-current="page" aria-label="Loja" title="Loja">
+                    <span class="nav-icon icon-shop" aria-hidden="true"></span><span class="nav-label">Loja</span>
+                </button>
+                <button class="nav-button" type="button" data-view="inventory" aria-controls="inventory" aria-label="Inventário" title="Inventário">
+                    <span class="nav-icon icon-cards" aria-hidden="true"></span><span class="nav-label">Inventário</span>
+                </button>
+                <button class="nav-button" type="button" data-view="pokedex" aria-controls="pokedex" aria-label="Pokédex" title="Pokédex">
+                    <span class="nav-icon icon-dex" aria-hidden="true"></span><span class="nav-label">Pokédex</span>
+                </button>
+            </nav>
+            <button id="reset-game" class="nav-button reset-button" type="button" aria-label="Reiniciar progresso" title="Reiniciar progresso">
+                <span class="nav-icon icon-reset" aria-hidden="true">↻</span><span class="nav-label">Reiniciar</span>
+            </button>
+        </aside>
+
+        <div class="game-shell">
+            <header class="topbar">
+                <div class="game-wordmark"><strong>TGC</strong><span>SHOP</span></div>
+                <dl class="player-stats" aria-label="Estatísticas do jogador">
+                    <div><dt><span class="stat-icon coin" aria-hidden="true">◆</span>Moedas</dt><dd id="player-coins">—</dd></div>
+                    <div><dt><span class="stat-icon nav-icon icon-cards" aria-hidden="true"></span>Cartas</dt><dd id="player-cards">—</dd></div>
+                    <div><dt><span class="stat-icon nav-icon icon-dex" aria-hidden="true"></span>Descobertas</dt><dd id="player-discovered">—</dd></div>
+                </dl>
+                <button id="daily-button" class="button daily-button" type="button" aria-describedby="daily-clock" disabled>
+                    <span class="gift-icon" aria-hidden="true">✦</span>
+                    <span>Pacote diário <small id="daily-clock">Aguardando servidor</small></span>
+                </button>
+            </header>
+
+            <main id="game-content" class="workspace" tabindex="-1">
+                <p id="catalog-status" class="catalog-status muted" role="status" hidden></p>
+                <button id="retry-catalog" class="button secondary" type="button" hidden>Tentar novamente</button>
+                <section id="shop" aria-labelledby="shop-title">
+                    <div class="shop-hero">
+                        <div class="hero-copy">
+                            <p class="eyebrow"><span aria-hidden="true">✧</span> Primeira geração · Kanto</p>
+                            <h1 id="shop-title" tabindex="-1">Sua coleção<br>começa aqui<span>.</span></h1>
+                            <p>Escolha um pacote e descubra quais Pokémon vão entrar para sua coleção.</p>
+                            <button id="browse-packs" class="button primary" type="button">Explorar pacotes</button>
+                        </div>
+                        <div class="hero-art" aria-hidden="true">
+                            <div class="hero-orbit"></div>
+                            <span class="hero-sparkle sparkle-one">✦</span>
+                            <span class="hero-sparkle sparkle-two">✧</span>
+                            <span class="hero-sparkle sparkle-three">✦</span>
+                            <div id="hero-pokemon"></div>
+                            <span class="hero-caption"><strong>Gengar</strong> <span>#094</span></span>
+                        </div>
+                    </div>
+                    <section id="shop-packs" class="section-block" aria-labelledby="packs-title">
+                        <div class="section-heading">
+                            <div><h2 id="packs-title" tabindex="-1">Loja de pacotes</h2><p id="pack-summary"></p></div>
+                        </div>
+                        <div id="pack-grid" class="pack-grid"></div>
+                    </section>
+                </section>
+
+                <section id="inventory" aria-labelledby="inventory-title" hidden>
+                    <div class="page-heading">
+                        <p class="eyebrow">Coleção</p>
+                        <h1 id="inventory-title" tabindex="-1">Inventário</h1>
+                        <p id="inventory-summary"></p>
+                    </div>
+                    <form id="inventory-filters" class="filters">
+                        <label>Pesquisar<input type="search" id="inventory-search" placeholder="Nome do Pokémon" autocomplete="off"></label>
+                        <label>Raridade<select id="rarity-filter"><option value="">Todas</option></select></label>
+                        <label>Tipo<select id="type-filter"><option value="">Todos</option></select></label>
+                        <label>Ordenar por<select id="sort-cards"><option value="id">Número</option><option value="name">Nome</option><option value="rarity">Raridade</option><option value="value">Valor de venda</option></select></label>
+                        <label class="checkbox"><input id="shiny-filter" type="checkbox"> Só shiny</label>
+                    </form>
+                    <p id="inventory-empty" class="empty-state"></p>
+                    <div id="inventory-grid" class="collection-grid"></div>
+                </section>
+
+                <section id="pokedex" aria-labelledby="pokedex-title" hidden>
+                    <div class="page-heading">
+                        <p class="eyebrow">Primeira geração</p>
+                        <h1 id="pokedex-title" tabindex="-1">Pokédex de Kanto</h1>
+                        <p>Descubra espécies ao abrir pacotes e acompanhe sua coleção.</p>
+                    </div>
+                    <div class="dex-overview">
+                        <div>
+                            <div class="dex-progress-summary"><label id="dex-summary" for="dex-progress"></label><strong id="dex-percent"></strong></div>
+                            <progress id="dex-progress" value="0" max="151"></progress>
+                            <p id="dex-shiny" class="muted"></p>
+                        </div>
+                        <div class="dex-controls">
+                            <label class="dex-filter">Pesquisar<input id="dex-search" type="search" placeholder="Nome ou número" autocomplete="off"></label>
+                            <label class="dex-filter">Mostrar<select id="dex-filter"><option value="all">Todos os Pokémon</option><option value="found">Descobertos</option><option value="missing">Não descobertos</option></select></label>
+                        </div>
+                    </div>
+                    <p id="dex-empty" class="empty-state" hidden>Nenhuma espécie corresponde a este filtro.</p>
+                    <div id="dex-grid" class="dex-grid"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <dialog id="opening-dialog" class="opening-dialog" aria-labelledby="opening-title">
+        <div class="dialog-header">
+            <div><p id="opening-kicker" class="eyebrow"></p><h2 id="opening-title">Abrir pacote</h2></div>
+        </div>
+        <div id="opening-stage" class="opening-stage"></div>
+        <p id="opening-status" class="muted opening-status" role="status"></p>
+        <div id="opening-cards" class="opening-cards"></div>
+        <div class="dialog-actions">
+            <button id="reveal-all" class="button secondary" type="button">Revelar todas</button>
+            <button id="finish-opening" class="button primary" type="button" hidden>Voltar à loja</button>
+        </div>
+    </dialog>
+
+    <dialog id="detail-dialog" aria-labelledby="detail-title">
+        <div class="dialog-header">
+            <div><p id="detail-number" class="eyebrow"></p><h2 id="detail-title"></h2></div>
+            <button class="close-button" type="button" data-close="detail-dialog" aria-label="Fechar detalhes">×</button>
+        </div>
+        <div id="detail-content" class="detail-content"></div>
+        <p id="detail-status" class="muted detail-status" role="status"></p>
+    </dialog>
+
+    <dialog id="sale-dialog" aria-labelledby="sale-title">
+        <div class="dialog-header">
+            <h2 id="sale-title">Vender cartas</h2>
+            <button class="close-button" type="button" data-close="sale-dialog" aria-label="Fechar venda">×</button>
+        </div>
+        <form id="sale-form" class="sale-form">
+            <p id="sale-pokemon"></p>
+            <p id="sale-info" class="muted"></p>
+            <label for="sale-quantity">Quantidade a vender</label>
+            <input id="sale-quantity" type="number" min="1" step="1" required>
+            <p id="sale-total"></p>
+            <p id="sale-error" class="form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="button secondary" type="button" data-close="sale-dialog">Cancelar</button>
+                <button id="confirm-sale" class="button primary" type="submit">Confirmar venda</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+        <div class="dialog-header">
+            <h2 id="reset-title">Reiniciar progresso?</h2>
+            <button class="close-button" type="button" data-close="reset-dialog" aria-label="Fechar confirmação">×</button>
+        </div>
+        <p>Seu saldo, suas cartas e suas descobertas serão reiniciados no servidor. O limite de resgate diário será mantido.</p>
+        <div class="dialog-actions">
+            <button class="button secondary" type="button" data-close="reset-dialog" autofocus>Cancelar</button>
+            <button id="confirm-reset" class="button danger" type="button">Reiniciar progresso</button>
+        </div>
+    </dialog>
+
+    <div id="notices" class="notices" role="status" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
